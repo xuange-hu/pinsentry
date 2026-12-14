@@ -1,0 +1,9 @@
+name: ci
+jobs:
+  build:
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+      - run: npx -y @scope/tool@latest build
+      - run: pip install requests flask
+      - run: npm install lodash@^4.0.0
