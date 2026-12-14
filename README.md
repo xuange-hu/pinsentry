@@ -1,6 +1,6 @@
 # pinsentry
 
-****`uses: actions/checkout@v4`、`npx -y foo`、`pip install bar` 每次运行都可能拉到不一样的东西——pinsentry 找出所有未钉死的可变引用，把可重现性漏洞钉在行号上。**** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
+**`uses: actions/checkout@v4`、`npx -y foo`、`pip install bar` 每次运行都可能拉到不一样的东西——pinsentry 找出所有未钉死的可变引用，把可重现性漏洞钉在行号上。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
 
