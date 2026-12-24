@@ -6,20 +6,30 @@
 
 ```bash
 cd pinsentry
-python -m pip install -e .
+python -m pip install "pinsentry @ git+https://github.com/xuange-hu/pinsentry@v1"
 python -m pinsentry --file config/ci.yml
 python -m pinsentry --file config/ci.yml --format json
 python -m pinsentry --file config/ci.yml --fail-on high
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 pinsentry report
-  scanned   : 6
-  findings  : 4
-  [high      ] PS001 ci.yml:3 action uses mutable tag
-             evidence: uses: actions/checkout@v4
+  scanned   : 9
+  findings  : 6
+  [high    ] PS001 ci.yml:5 action uses mutable tag
+             evidence: - uses: actions/checkout@v4
+  [high    ] PS001 ci.yml:6 action uses mutable tag
+             evidence: - uses: actions/setup-python@v5
+  [high    ] PS002 ci.yml:7 npx without exact version
+             evidence: - run: npx -y @scope/tool@latest build
+  [medium  ] PS004 ci.yml:7 floating version range
+             evidence: - run: npx -y @scope/tool@latest build
+  [medium  ] PS003 ci.yml:8 unpinned package install
+             evidence: - run: pip install requests flask
+  [medium  ] PS004 ci.yml:9 floating version range
+             evidence: - run: npm install lodash@^4.0.0
 ```
 
 ## 规则表
